@@ -7,7 +7,7 @@ A URL shortener with Redis-backed redirect caching, asynchronous click analytics
 1. Copy `.env.example` to `.env.local` and set the Supabase, Upstash Redis, and cron values.
 2. Run `supabase/migrations/001_initial.sql` in the Supabase SQL editor or with the Supabase CLI.
 3. Run `npm run dev`.
-4. Schedule `POST /api/internal/flush-clicks` once a minute, with `Authorization: Bearer $CRON_SECRET`.
+4. Schedule `GET /api/internal/flush-clicks` with `Authorization: Bearer $CRON_SECRET`. The included Vercel Hobby schedule runs daily; use a per-minute schedule only on a plan that supports it.
 
 Redis is intentionally mandatory for public link creation in production: it provides both the cache and the atomic distributed rate limit. Development permits creation without it, but analytics will not be queued.
 
